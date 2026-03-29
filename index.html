@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenny Del Corso pour Offstone</title>
+<meta name="description" content="Candidature Lenny Del Corso pour Offstone. Club deal immobilier de luxe, Paris.">
+<meta property="og:title" content="Lenny Del Corso pour Offstone">
+<meta property="og:description" content="J'ai 22 ans, aucun diplôme, et une obsession pour réussir.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0b0f;--gold:#c5a46d;--gold-light:#d4b87e;
+  --title:#e8e0d0;--body:#908a84;
+  --card-bg:rgba(18,18,24,0.88);--card-border:rgba(197,164,109,0.22);
+  --panel-bg:rgba(11,11,15,0.76);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',-apple-system,sans-serif;
+}
+::selection{background:rgba(197,164,109,0.25);color:var(--title)}
+html{height:100%;scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-y:scroll;overflow-x:hidden;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--bg);color:var(--title);font-family:var(--sans);min-height:100%;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
+
+/* ══ LOADER ══ */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.7s ease,visibility 0.7s ease}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-brand{font-family:var(--display);font-size:32px;font-weight:500;color:#fff;letter-spacing:5px;text-transform:uppercase;opacity:0;transform:translateY(12px)}
+.loader-line{width:0;height:1px;background:var(--gold);margin-top:20px;border-radius:1px}
+.loader-sub{font-family:var(--sans);font-size:11px;color:var(--body);letter-spacing:2px;text-transform:uppercase;margin-top:16px;opacity:0}
+
+/* ══ BG ══ */
+.bg-layer{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;transition:opacity 1.2s cubic-bezier(0.4,0,0.2,1);will-change:opacity}
+#bg-stone{background-image:url('frames/desktop/frame_0001.webp');opacity:1}
+#bg-building{background-image:url('frames/desktop/frame_0040.webp');opacity:0}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 10%,rgba(11,11,15,0.48) 50%,rgba(11,11,15,0.82) 100%)}
+.overlay-bottom{position:fixed;bottom:0;left:0;width:100%;height:55%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(11,11,15,0.95) 0%,rgba(11,11,15,0.5) 45%,transparent 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:200px}
+
+/* ══ NAVBAR ══ */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 36px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,11,15,0.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background 0.5s ease,backdrop-filter 0.5s ease}
+.navbar.scrolled{background:rgba(11,11,15,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav-brand{font-family:var(--display);font-size:20px;font-weight:500;color:#fff;letter-spacing:3.5px;text-transform:uppercase;position:relative}
+.nav-brand::after{content:'';position:absolute;bottom:-4px;left:0;width:0%;height:1px;background:var(--gold);transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.navbar.scrolled .nav-brand::after{width:100%}
+.nav-dots{display:flex;gap:10px}
+.nav-dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(197,164,109,0.3);background:transparent;cursor:pointer;transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+.nav-dot:hover{border-color:var(--gold);transform:scale(1.35)}
+.nav-dot.active{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(197,164,109,0.35);transform:scale(1.15)}
+
+/* ══ SECTIONS ══ */
+.section{position:relative;z-index:2;width:100%;height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.section-inner{max-width:700px;width:88%;text-align:center}
+
+/* ══ PANELS ══ */
+.panel{background:var(--panel-bg);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:18px;padding:42px 38px;border:1px solid rgba(197,164,109,0.07);box-shadow:0 8px 40px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.02);opacity:0;transform:scale(0.96) translateY(16px);will-change:opacity,transform;transition:border-color 0.6s ease,box-shadow 0.6s ease}
+.section.in-view .panel{border-color:rgba(197,164,109,0.12);box-shadow:0 8px 40px rgba(0,0,0,0.2),0 0 20px rgba(197,164,109,0.04),inset 0 1px 0 rgba(255,255,255,0.02)}
+
+/* ══ REVEAL SYSTEM ══ */
+.rv{opacity:0;transform:translateY(24px);will-change:opacity,transform}
+.rv.vis{opacity:1;transform:translateY(0);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+
+/* Split text */
+.split-word{display:inline-block;white-space:nowrap;overflow:visible;margin-right:0.27em}
+.split-word:last-child{margin-right:0}
+.split-char{display:inline-block;opacity:0;transform:translateY(18px);will-change:opacity,transform}
+
+/* ══ TYPOGRAPHY ══ */
+.t-hero{font-family:var(--display);font-size:clamp(20px,2.8vw,36px);font-weight:400;line-height:1.3;color:var(--title);margin-bottom:20px;text-shadow:0 2px 20px rgba(0,0,0,0.7),0 0 40px rgba(0,0,0,0.3);letter-spacing:-0.01em}
+.t-section{font-family:var(--display);font-size:clamp(19px,2.6vw,34px);font-weight:400;line-height:1.3;color:var(--title);margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,0.7),0 0 40px rgba(0,0,0,0.3)}
+.t-sub{font-family:var(--sans);font-size:clamp(13px,1.3vw,16px);font-weight:300;color:var(--body);line-height:1.75;text-shadow:0 1px 12px rgba(0,0,0,0.6)}
+.t-body{font-family:var(--sans);font-size:clamp(13px,1.15vw,15px);font-weight:300;color:var(--body);line-height:1.8;text-shadow:0 1px 10px rgba(0,0,0,0.5)}
+.t-label{font-family:var(--sans);font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.t-label::before{content:'';width:16px;height:1px;background:var(--gold)}
+
+/* ══ ACCENT LIST ══ */
+.accent-list{text-align:left;max-width:500px;margin:20px auto;display:flex;flex-direction:column;gap:11px}
+.accent-item{display:flex;align-items:flex-start;gap:14px;font-family:var(--sans);font-size:clamp(13px,1.15vw,15px);font-weight:400;color:var(--title);line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,0.5)}
+.accent-bar{width:2px;min-height:20px;align-self:stretch;background:linear-gradient(to bottom,var(--gold),rgba(197,164,109,0.3));border-radius:1px;flex-shrink:0;margin-top:2px}
+
+/* ══ DIVIDER ══ */
+.divider{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto;will-change:width}
+
+/* ══ METRIC STAGGER ══ */
+.metric-cell{background:rgba(12,12,17,0.96);padding:13px 10px;text-align:center;opacity:0;transform:translateY(10px);will-change:opacity,transform}
+
+/* ══ QUOTE ENTRANCE ══ */
+.quote-block{text-align:center;padding:20px 24px;background:rgba(11,11,15,0.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:14px;border:1px solid rgba(197,164,109,0.08);max-width:620px;margin:14px auto 0;position:relative;opacity:0;transform:translateY(16px) scale(0.98);will-change:opacity,transform}
+.quote-mark{font-family:var(--display);font-size:52px;line-height:1;color:rgba(197,164,109,0);position:absolute;top:6px;left:16px;pointer-events:none;will-change:color,transform;transform:scale(0.6)}
+
+/* ══ CARDS ══ */
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:clamp(22px,3vw,36px);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);text-align:left;max-width:620px;margin:0 auto;box-shadow:0 4px 30px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.02);position:relative;overflow:hidden;transition:box-shadow 0.6s ease,border-color 0.6s ease}
+.card::before{content:'';position:absolute;top:-50px;left:-50px;width:140px;height:140px;background:radial-gradient(circle,rgba(197,164,109,0.07) 0%,transparent 70%);pointer-events:none;transition:opacity 0.6s ease;opacity:0}
+.section.in-view .card{box-shadow:0 4px 30px rgba(0,0,0,0.25),0 0 30px rgba(197,164,109,0.07);border-color:rgba(197,164,109,0.3)}
+.section.in-view .card::before{opacity:1}
+
+/* ══ METRICS ══ */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(197,164,109,0.12);border-radius:10px;overflow:hidden;margin-top:20px}
+.metric-cell{background:rgba(12,12,17,0.96);padding:13px 10px;text-align:center}
+.metric-label{font-family:var(--sans);font-size:9px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:1.8px;margin-bottom:5px}
+.metric-val{font-family:var(--sans);font-size:clamp(11px,1vw,13px);font-weight:400;color:var(--title);line-height:1.4}
+
+/* ══ QUOTE TEXT ══ */
+.t-quote{font-family:var(--display);font-size:clamp(14px,1.6vw,18px);font-weight:400;font-style:italic;color:var(--gold-light);line-height:1.55;text-shadow:0 2px 16px rgba(0,0,0,0.5)}
+.t-quote-attr{font-family:var(--sans);font-size:11px;color:rgba(138,133,128,0.7);margin-top:10px;font-style:italic}
+
+/* ══ STATS ══ */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;margin:26px auto 0}
+.stat-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:18px 12px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color 0.4s ease,box-shadow 0.4s ease,transform 0.4s ease}
+.stat-box:hover{border-color:rgba(197,164,109,0.4);box-shadow:0 0 20px rgba(197,164,109,0.07);transform:translateY(-2px)}
+.stat-val{font-family:var(--display);font-size:clamp(17px,1.9vw,23px);font-weight:500;color:var(--gold);margin-bottom:3px;white-space:nowrap}
+.stat-label{font-family:var(--sans);font-size:11px;color:var(--body);white-space:nowrap}
+
+/* ══ CTA ══ */
+.cta-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:clamp(22px,2.8vw,32px);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:340px;margin:0 auto 20px;box-shadow:0 4px 30px rgba(0,0,0,0.2);transition:box-shadow 0.5s ease}
+.section.in-view .cta-card{box-shadow:0 4px 30px rgba(0,0,0,0.2),0 0 24px rgba(197,164,109,0.06)}
+.cta-name{font-family:var(--display);font-size:clamp(19px,2.2vw,25px);font-weight:500;color:var(--title);margin-bottom:14px}
+.cta-row{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:15px;color:var(--body)}
+.cta-row a{color:var(--body);text-decoration:none;transition:color 0.3s ease}
+.cta-row a:hover{color:var(--gold)}
+.cta-icon{width:34px;height:34px;border-radius:50%;background:rgba(197,164,109,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.3s ease,transform 0.3s ease}
+.cta-icon:hover{background:rgba(197,164,109,0.2);transform:scale(1.1)}
+.cta-icon svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border:1px solid rgba(197,164,109,0.5);border-radius:100px;font-family:var(--sans);font-size:11px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 12px rgba(197,164,109,0.06);transition:box-shadow 0.4s ease,border-color 0.4s ease}
+.badge:hover{box-shadow:0 0 20px rgba(197,164,109,0.12);border-color:var(--gold)}
+.badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.5)}}
+
+/* ══ SCROLL HINT ══ */
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0}
+.scroll-hint-text{font-family:var(--sans);font-size:9px;font-weight:500;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+.scroll-hint-line{width:1px;height:22px;background:linear-gradient(to bottom,var(--gold),transparent);animation:bob 1.8s cubic-bezier(0.4,0,0.6,1) infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:0.9}50%{transform:translateY(8px);opacity:0.15}}
+
+/* ══ PROGRESS ══ */
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:200;width:0%;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 8px rgba(197,164,109,0.25)}
+
+/* ══ COUNTER ══ */
+.sec-counter{position:fixed;bottom:28px;right:36px;z-index:50;font-family:var(--sans);font-size:11px;letter-spacing:1px;color:rgba(197,164,109,0.3);transition:opacity 0.4s ease}
+.sec-counter span{color:var(--gold);font-weight:500}
+
+/* ══ FOCUS ══ */
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ══ MOBILE ══ */
+@media(max-width:768px){
+  .navbar{padding:14px 18px}
+  .nav-brand{font-size:16px;letter-spacing:2.5px}
+  .section-inner{width:92%}
+  .panel{padding:28px 20px;border-radius:14px}
+  .card{padding:22px 18px;border-radius:14px}
+  .metrics{grid-template-columns:1fr}
+  .stat-grid{gap:7px}
+  .stat-box{padding:14px 8px}
+  .quote-block{padding:16px 18px}
+  .cta-card{padding:20px 16px}
+  .accent-list{max-width:100%}
+  .sec-counter{right:18px;bottom:18px}
+  #bg-stone{background-image:url('frames/mobile/frame_0001.webp')}
+  #bg-building{background-image:url('frames/mobile/frame_0040.webp')}
+  .loader-brand{font-size:24px;letter-spacing:4px}
+}
+@media(max-width:420px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .t-hero{font-size:21px}
+  .panel{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-brand" id="loader-brand">Offstone</div>
+  <div class="loader-line" id="loader-line"></div>
+  <div class="loader-sub" id="loader-sub">Candidature</div>
+</div>
+
+<!-- BG -->
+<div class="bg-layer" id="bg-stone"></div>
+<div class="bg-layer" id="bg-building"></div>
+<div class="vignette"></div>
+<div class="overlay-bottom"></div>
+
+<!-- PROGRESS -->
+<div class="progress" id="progress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">Offstone</div>
+  <div class="nav-dots" id="nav-dots">
+    <div class="nav-dot active" data-i="0" tabindex="0" role="button" aria-label="Section 1"></div>
+    <div class="nav-dot" data-i="1" tabindex="0" role="button" aria-label="Section 2"></div>
+    <div class="nav-dot" data-i="2" tabindex="0" role="button" aria-label="Section 3"></div>
+    <div class="nav-dot" data-i="3" tabindex="0" role="button" aria-label="Section 4"></div>
+    <div class="nav-dot" data-i="4" tabindex="0" role="button" aria-label="Section 5"></div>
+    <div class="nav-dot" data-i="5" tabindex="0" role="button" aria-label="Section 6"></div>
+  </div>
+</nav>
+
+<!-- COUNTER -->
+<div class="sec-counter" id="sec-counter"><span>01</span> / 06</div>
+
+<!-- 1 — HERO -->
+<section class="section" data-index="0" id="sec-0">
+  <div class="section-inner">
+    <div class="panel">
+      <h1 class="t-hero rv" data-split>J'ai 22 ans, aucun diplôme, et une obsession pour réussir.</h1>
+      <p class="t-sub rv">Mon histoire a touché Jonathan. Il m'a ouvert la porte. Alors j'ai créé cette page plutôt qu'un CV.</p>
+    </div>
+  </div>
+  <div class="scroll-hint" id="scroll-hint">
+    <span class="scroll-hint-text">Scroll</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- 2 — PROBLÈME -->
+<section class="section" data-index="1" id="sec-1">
+  <div class="section-inner">
+    <div class="panel">
+      <h2 class="t-section rv" data-split style="font-size:clamp(17px,2.2vw,30px)">Vous cherchez quelqu'un d'ambitieux et motivé pour assister votre CMO.</h2>
+      <div class="divider rv"></div>
+      <p class="t-body rv">Je n'ai pas fait de grandes écoles. Pas de réseau. Pas de portfolio. Ce que j'ai :</p>
+      <div class="accent-list">
+        <div class="accent-item rv"><span class="accent-bar"></span>Du culot</div>
+        <div class="accent-item rv"><span class="accent-bar"></span>De l'ambition</div>
+        <div class="accent-item rv"><span class="accent-bar"></span>Une capacité à apprendre vite</div>
+        <div class="accent-item rv"><span class="accent-bar"></span>L'envie de devenir expert en marketing et immobilier pour vous épauler au maximum</div>
+      </div>
+      <p class="t-body rv" style="margin-top:16px">J'ai analysé Offstone et vos concurrents en profondeur. Résultat : 2 idées concrètes à vous proposer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — IDÉE 1 -->
+<section class="section" data-index="2" id="sec-2">
+  <div class="section-inner">
+    <div class="card rv">
+      <div class="t-label">Idée N°1</div>
+      <h2 class="t-section" style="text-shadow:none;margin-bottom:14px">Dormez dans votre investissement</h2>
+      <p class="t-body" style="margin-bottom:0">Vos membres financent Maison Barbès, Maison Iéna, Maison Dumas, Maison du Moulin Vert. Pourquoi pas leur offrir 1 à 2 nuits par an dans l'hôtel qu'ils financent ? Les nuits creuses ne coûtent rien. Mais dormir dans son propre investissement crée un attachement qu'aucun reporting ne donnera jamais.</p>
+      <div class="metrics rv">
+        <div class="metric-cell"><div class="metric-label">Coût</div><div class="metric-val">~0 €</div></div>
+        <div class="metric-cell"><div class="metric-label">Impact</div><div class="metric-val">Fidélisation + bouche-à-oreille</div></div>
+        <div class="metric-cell"><div class="metric-label">Mise en place</div><div class="metric-val">Immédiat</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — IDÉE 2 + CITATION -->
+<section class="section" data-index="3" id="sec-3">
+  <div class="section-inner">
+    <div class="card rv">
+      <div class="t-label">Idée N°2</div>
+      <h2 class="t-section" style="text-shadow:none;margin-bottom:14px">Votre nom, gravé dans la pierre</h2>
+      <p class="t-body" style="margin-bottom:0">Une plaque en laiton avec le nom de chaque membre dans le hall de l'hôtel qu'il finance. Offstone porte 'stone' dans son nom. Graver le nom de vos investisseurs dans la pierre, c'est incarner votre marque. Chaque photo postée sur Instagram devient de l'acquisition gratuite.</p>
+      <div class="metrics rv">
+        <div class="metric-cell"><div class="metric-label">Coût</div><div class="metric-val">15 €/plaque</div></div>
+        <div class="metric-cell"><div class="metric-label">Impact</div><div class="metric-val">Viral + fidélisation à vie</div></div>
+        <div class="metric-cell"><div class="metric-label">Mise en place</div><div class="metric-val">2 à 3 semaines</div></div>
+      </div>
+    </div>
+    <div class="quote-block rv">
+      <span class="quote-mark">"</span>
+      <p class="t-quote">« J'ai investi dans un hôtel parisien. Mon nom est gravé dans le hall. Et j'y dors gratuitement deux nuits par an. »</p>
+      <p class="t-quote-attr">Ce que chaque membre Offstone racontera à chaque dîner</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — QUI JE SUIS -->
+<section class="section" data-index="4" id="sec-4">
+  <div class="section-inner">
+    <div class="panel">
+      <h2 class="t-section rv" data-split>Zéro base. 100% ambition.</h2>
+      <p class="t-body rv">J'ai 22 ans, le bac, et zéro expérience en marketing. Ce que j'ai, c'est une obsession pour réussir. Le parcours de Jonathan m'a profondément inspiré. Je veux assister Gaëtan au quotidien. Apprendre. Exécuter. Faire tout ce qu'on me demande jusqu'à devenir indispensable.</p>
+      <div class="stat-grid rv">
+        <div class="stat-box"><div class="stat-val">22 ans</div><div class="stat-label">Âge</div></div>
+        <div class="stat-box"><div class="stat-val">Immédiate</div><div class="stat-label">Disponibilité</div></div>
+        <div class="stat-box"><div class="stat-val">Partout</div><div class="stat-label">Mobilité</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — CTA -->
+<section class="section" data-index="5" id="sec-5">
+  <div class="section-inner">
+    <div class="panel">
+      <h2 class="t-section rv" data-split>Ce que je demande ?</h2>
+      <p class="t-sub rv">Une opportunité de réussir. De participer à la réussite d'Offstone. D'apprendre de Jonathan, Emmanuel et Gaëtan.</p>
+      <div class="cta-card rv">
+        <div class="cta-name">Lenny Del Corso</div>
+        <div class="cta-row">
+          <a href="tel:+33775258017" class="cta-icon" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="tel:+33775258017">07 75 25 80 17</a>
+        </div>
+      </div>
+      <div class="badge rv">
+        <span class="badge-dot"></span>
+        Disponible immédiatement
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ═══ SPLIT TEXT INTO WORDS > CHARS ═══
+  // Words wrap naturally at line breaks. Chars inside words stay together.
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = '';
+    el.classList.remove('rv');
+    words.forEach(function(word){
+      var wordSpan = document.createElement('span');
+      wordSpan.className = 'split-word';
+      for(var i=0;i<word.length;i++){
+        var charSpan = document.createElement('span');
+        charSpan.className = 'split-char';
+        charSpan.textContent = word[i];
+        wordSpan.appendChild(charSpan);
+      }
+      el.appendChild(wordSpan);
+    });
+  });
+
+  // ═══ LOADER SEQUENCE ═══
+  var loader = document.getElementById('loader');
+  var tl = gsap.timeline({
+    onComplete: function(){
+      // Hide loader
+      loader.classList.add('done');
+      // Start section 0 entrance
+      revealSection(0);
+    }
+  });
+
+  tl.to('#loader-brand', {opacity:1, y:0, duration:0.6, ease:'power3.out'})
+    .to('#loader-line', {width:120, duration:0.8, ease:'power2.inOut'}, '+=0.15')
+    .to('#loader-sub', {opacity:1, duration:0.4, ease:'power2.out'}, '-=0.3')
+    .to({}, {duration:0.4}) // pause
+    .to('#loader-brand', {opacity:0, y:-10, duration:0.35, ease:'power2.in'})
+    .to('#loader-line', {opacity:0, duration:0.25, ease:'power2.in'}, '<')
+    .to('#loader-sub', {opacity:0, duration:0.25, ease:'power2.in'}, '<');
+
+  // ═══ SECTION REVEAL WITH GSAP ═══
+  var sections = document.querySelectorAll('.section');
+  var dots = document.querySelectorAll('.nav-dot');
+  var navbar = document.getElementById('navbar');
+  var scrollHint = document.getElementById('scroll-hint');
+  var progressBar = document.getElementById('progress');
+  var secCounter = document.getElementById('sec-counter');
+  var bgStone = document.getElementById('bg-stone');
+  var bgBuilding = document.getElementById('bg-building');
+  var currentBg = 'stone';
+  var revealed = {};
+
+  function revealSection(idx){
+    var sec = sections[idx];
+    if(!sec || revealed['s'+idx]) return;
+    revealed['s'+idx] = true;
+    sec.classList.add('in-view');
+
+    var tl = gsap.timeline();
+    var baseDelay = 0;
+
+    // 1. Panel scale-in
+    var panel = sec.querySelector('.panel');
+    if(panel){
+      tl.to(panel, {opacity:1, scale:1, y:0, duration:0.55, ease:'power3.out'}, 0);
+      baseDelay = 0.2;
+    }
+
+    // 2. Card slide-in
+    var card = sec.querySelector('.card.rv');
+    if(card){
+      tl.to(card, {opacity:1, y:0, duration:0.6, ease:'power3.out'}, 0);
+      baseDelay = 0.25;
+    }
+
+    // 3. Split-char animations (titles)
+    var chars = sec.querySelectorAll('.split-char');
+    if(chars.length){
+      tl.to(chars, {opacity:1, y:0, duration:0.45, ease:'power3.out', stagger:0.018}, baseDelay);
+      baseDelay += Math.min(chars.length * 0.018, 0.6) + 0.1;
+    }
+
+    // 4. Rv elements (paragraphs, lists, badges...)
+    var rvs = sec.querySelectorAll('.rv:not(.card)');
+    if(rvs.length){
+      tl.to(rvs, {opacity:1, y:0, duration:0.6, ease:'power3.out', stagger:0.09}, baseDelay);
+    }
+
+    // 5. Divider grow animation
+    var divider = sec.querySelector('.divider');
+    if(divider){
+      tl.to(divider, {width:40, duration:0.5, ease:'power2.inOut'}, baseDelay + 0.1);
+    }
+
+    // 6. Metric cells stagger
+    var metrics = sec.querySelectorAll('.metric-cell');
+    if(metrics.length){
+      tl.to(metrics, {opacity:1, y:0, duration:0.4, ease:'power2.out', stagger:0.08}, baseDelay + 0.15);
+    }
+
+    // 7. Quote block special entrance
+    var quote = sec.querySelector('.quote-block');
+    if(quote){
+      tl.to(quote, {opacity:1, y:0, scale:1, duration:0.6, ease:'power3.out'}, baseDelay + 0.2);
+      var qm = sec.querySelector('.quote-mark');
+      if(qm){
+        tl.to(qm, {color:'rgba(197,164,109,0.18)', scale:1, duration:0.5, ease:'back.out(1.7)'}, baseDelay + 0.35);
+      }
+    }
+
+    // 8. Scroll hint on section 0
+    if(idx === 0){
+      tl.to(scrollHint, {opacity:1, duration:0.5, ease:'power2.out'}, 1.2);
+    }
+  }
+
+  function hideSection(idx){
+    var sec = sections[idx];
+    if(!sec || !revealed['s'+idx]) return;
+    revealed['s'+idx] = false;
+    sec.classList.remove('in-view');
+
+    // Reset everything instantly
+    var panel = sec.querySelector('.panel');
+    if(panel) gsap.set(panel, {opacity:0, scale:0.96, y:16});
+
+    var chars = sec.querySelectorAll('.split-char');
+    gsap.set(chars, {opacity:0, y:18});
+
+    var rvs = sec.querySelectorAll('.rv:not(.card)');
+    gsap.set(rvs, {opacity:0, y:24});
+
+    var card = sec.querySelector('.card.rv');
+    if(card) gsap.set(card, {opacity:0, y:24});
+
+    var divider = sec.querySelector('.divider');
+    if(divider) gsap.set(divider, {width:0});
+
+    var metrics = sec.querySelectorAll('.metric-cell');
+    gsap.set(metrics, {opacity:0, y:10});
+
+    var quote = sec.querySelector('.quote-block');
+    if(quote) gsap.set(quote, {opacity:0, y:16, scale:0.98});
+
+    var qm = sec.querySelector('.quote-mark');
+    if(qm) gsap.set(qm, {color:'rgba(197,164,109,0)', scale:0.6});
+  }
+
+  // ═══ INTERSECTION OBSERVER ═══
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var idx = parseInt(e.target.getAttribute('data-index'));
+      if(e.isIntersecting){
+        revealSection(idx);
+
+        // UI updates
+        dots.forEach(function(d,i){d.classList.toggle('active',i===idx)});
+        progressBar.style.width = (idx/(sections.length-1)*100)+'%';
+        secCounter.innerHTML = '<span>0'+(idx+1)+'</span> / 06';
+
+        if(idx>0){
+          navbar.classList.add('scrolled');
+          gsap.to(scrollHint, {opacity:0, duration:0.3});
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        // BG crossfade
+        if(idx>=3 && currentBg==='stone'){
+          bgStone.style.opacity='0';bgBuilding.style.opacity='1';currentBg='building';
+        } else if(idx<3 && currentBg==='building'){
+          bgStone.style.opacity='1';bgBuilding.style.opacity='0';currentBg='stone';
+        }
+      } else {
+        hideSection(idx);
+      }
+    });
+  },{threshold:0.45});
+
+  sections.forEach(function(s){io.observe(s)});
+
+  // ═══ DOT NAV ═══
+  document.getElementById('nav-dots').addEventListener('click',function(e){
+    var t=e.target.closest('.nav-dot');
+    if(t) sections[parseInt(t.getAttribute('data-i'))].scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('nav-dots').addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      var t=e.target.closest('.nav-dot');
+      if(t) sections[parseInt(t.getAttribute('data-i'))].scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  // ═══ KEYBOARD ═══
+  var curIdx=0;
+  var syncObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)curIdx=parseInt(e.target.getAttribute('data-index'))});
+  },{threshold:0.5});
+  sections.forEach(function(s){syncObs.observe(s)});
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){
+      e.preventDefault();
+      if(curIdx<sections.length-1){curIdx++;sections[curIdx].scrollIntoView({behavior:'smooth'})}
+    } else if(e.key==='ArrowUp'||e.key==='PageUp'){
+      e.preventDefault();
+      if(curIdx>0){curIdx--;sections[curIdx].scrollIntoView({behavior:'smooth'})}
+    }
+  });
+
+  // ═══ PARALLAX SUBTLE ON BG ═══
+  window.addEventListener('scroll',function(){
+    var scrollY = window.scrollY || document.documentElement.scrollTop;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = maxScroll > 0 ? scrollY / maxScroll : 0;
+    // Subtle vertical shift on backgrounds
+    bgStone.style.backgroundPositionY = (50 + pct * 8) + '%';
+    bgBuilding.style.backgroundPositionY = (50 - pct * 8) + '%';
+  },{passive:true});
+
+})();
+</script>
+</body>
+</html>
